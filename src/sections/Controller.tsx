@@ -30,8 +30,8 @@ const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolea
       viewport={{ once: true, margin: '-5% 0px' }}
       transition={{ duration: 0.9, ease: EASE, delay: i * 0.06 }}
     >
-      <span className="sweep" />
       <button className="route-btn" onClick={toggle} aria-expanded={open}>
+        <span className="sweep" />
         <span className="map">
           @GetMapping(<b>"{r.path}"</b>)
         </span>
@@ -79,25 +79,22 @@ const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolea
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.2 + k * 0.08 }}
                       >
-                        <span>{label(f.from)}</span>
-                        <span className="wire" />
-                        <span style={{ textAlign: 'right' }}>
-                          {label(f.to)}
-                          <small>{f.label}</small>
-                        </span>
+                        <div className="ends">
+                          <span>{label(f.from)}</span>
+                          <span className="wire" />
+                          <span>{label(f.to)}</span>
+                        </div>
+                        <small>{f.label}</small>
                       </motion.div>
                     ))}
                     {p.challenges[0] && (
-                      <>
-                        <h5 style={{ marginTop: 28 }}>HARDEST PROBLEM</h5>
-                        <ul>
-                          <li>
-                            <b style={{ color: 'var(--paper)', fontWeight: 450 }}>{p.challenges[0].challenge}</b>
-                            <br />
-                            {p.challenges[0].solution}
-                          </li>
-                        </ul>
-                      </>
+                      <div className="hard">
+                        <h5>HARDEST PROBLEM</h5>
+                        <p>
+                          <b>{p.challenges[0].challenge}</b>
+                          {p.challenges[0].solution}
+                        </p>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -112,6 +109,7 @@ const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolea
                   </a>
                 )}
               </div>
+              <span className="spacer" />
             </div>
           </motion.div>
         )}

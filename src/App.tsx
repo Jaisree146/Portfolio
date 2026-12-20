@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Handshake } from './components/Handshake';
-import { DepthMeter } from './components/DepthMeter';
+import { DepthRail, LayerBadge, useActiveLayer } from './components/DepthMeter';
 import { Hero, Marquee } from './sections/Hero';
 import { Filter } from './sections/Filter';
 import { Controller } from './sections/Controller';
@@ -20,6 +20,7 @@ const seen = () => {
 
 const App: React.FC = () => {
   const [intro, setIntro] = useState(() => !seen());
+  const active = useActiveLayer();
 
   const finish = useCallback(() => {
     try {
@@ -43,6 +44,7 @@ const App: React.FC = () => {
         <a href="#client" className="logo">
           jaisree.
         </a>
+        <LayerBadge active={active} />
         <div className="nav-r">
           <span className="status">
             <span className="pulse" /> all services operational
@@ -53,7 +55,7 @@ const App: React.FC = () => {
         </div>
       </header>
 
-      <DepthMeter />
+      <DepthRail active={active} />
 
       <main>
         <Hero ready={!intro} />
