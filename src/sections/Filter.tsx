@@ -11,6 +11,8 @@ const payload = {
   roles: ['BACKEND_ENGINEER', 'SPRING_BOOT', 'MICROSERVICES'],
   edu: 'M.Sc. Software Systems · KEC',
   cgpa: 9.5,
+  awards: '3× Academic Excellence',
+  focus: ['Backend', 'DSA', 'Cloud', 'Agentic AI'],
   open_to: 'SDE / Backend internships',
   adaptability: 'Ready to learn anything on requirement',
   exp: 'never',
@@ -148,7 +150,8 @@ export const Filter: React.FC = () => {
           <div className="nums">
             {[
               ['9.5', '/10', 'CGPA, 2023 – 2028'],
-              ['1', 'st', 'Smart India Hackathon internal 2026'],
+              ['3', '×', 'Academic Excellence Awards'],
+              ['1', 'st', 'SIH Internal Hackathon 2026'],
               ['98', '%', 'Class XII, CJM HSS Erode'],
             ].map(([v, s, d], i) => (
               <Fade key={d} delay={0.1 + i * 0.1}>

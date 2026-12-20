@@ -73,6 +73,20 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     accent: '#38bdf8',
   },
   {
+    id: 'academic-excellence-3x',
+    period: '3× Recipient · Academic Distinction',
+    category: 'achievement',
+    title: 'Academic Excellence Award (3×)',
+    organization: 'Kongu Engineering College',
+    summary:
+      'Received the Academic Excellence Award 3 times at Kongu Engineering College for consistently high academic performance (CGPA: 9.5) alongside hands-on engineering projects.',
+    highlights: [
+      'Awarded 3 times for sustained academic distinction',
+      'Balanced top-tier coursework (CGPA 9.5) with full-stack, backend & AI builds',
+    ],
+    accent: '#facc15',
+  },
+  {
     id: 'techno-cultural-fest',
     period: 'Achievement · 3rd Place',
     category: 'achievement',

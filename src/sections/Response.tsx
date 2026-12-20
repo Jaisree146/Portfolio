@@ -33,9 +33,10 @@ export const Response: React.FC = () => {
         </div>
         <div className="resp-headers mono">
           <span><b>X-Projects:</b> {PROJECTS.length} ({DEMO_COUNT} demo videos)</span>
+          <span><b>X-Awards:</b> 3× Academic Excellence</span>
           <span><b>X-Certified:</b> Oracle Java Foundations</span>
+          <span><b>X-Location:</b> Erode, IN</span>
           <span><b>X-Adaptability:</b> ready-to-learn</span>
-          <span><b>X-Status:</b> open-to-offers</span>
         </div>
       </Fade>
 
@@ -64,8 +65,8 @@ export const Response: React.FC = () => {
           {[
             ['PHONE', PROFILE.phone, `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}`],
             ['GITHUB', 'Jaisree146', PROFILE.contact.github.href],
+            ['LINKEDIN', 'jaisree', PROFILE.contact.linkedin.href],
             ['LEETCODE', 'Jaisree_krish', PROFILE.contact.leetcode.href],
-            ['LOCATION', 'Erode, Tamil Nadu', '#response'],
           ].map(([k, v, href]) => (
             <a key={k} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
               <span className="k">{k}</span>
