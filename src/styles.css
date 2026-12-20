@@ -118,7 +118,7 @@ img { display: block; max-width: 100%; }
 .req-line .verb { color: var(--ink); background: var(--hot); padding: 3px 8px; border-radius: 4px; font-weight: 500; }
 .caret { display: inline-block; width: 0.55em; height: 1.1em; background: var(--hot); vertical-align: -0.2em; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.h1 { font-weight: 400; font-size: clamp(34px, min(6.2vw, 10vh), 92px); line-height: 0.96; letter-spacing: -0.04em; }
+.h1 { font-weight: 400; font-size: clamp(48px, min(9.5vw, 14.5vh), 148px); line-height: 0.9; letter-spacing: -0.048em; }
 .h1 em { color: var(--hot); letter-spacing: -0.03em; padding-right: 0.06em; }
 .hero-foot { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: end; margin-top: clamp(22px, 4vh, 44px); padding-top: 20px; border-top: 1px solid var(--faint); }
 .hero-foot p { font-size: clamp(15px, 1.35vw, 18px); line-height: 1.55; color: var(--paper-2); max-width: 46ch; }
