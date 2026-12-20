@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { LayerHead, Split, Fade, EASE } from '../components/motion';
 import { PROFILE } from '../data/profile';
 import cert from '../assets/oracle-java-certificate.jpg';
@@ -103,51 +103,132 @@ const Jwt: React.FC = () => {
   );
 };
 
-export const Filter: React.FC = () => (
-  <section className="layer pad" id="filter">
-    <LayerHead num="L01" name="SecurityFilterChain" ann="JwtAuthenticationFilter.doFilter()" />
-    <div className="auth-grid">
-      <div>
-        <Split className="h2" text="First, *who* / is she?" />
-        <Fade delay={0.2}>
-          <p className="bio" style={{ marginTop: 40 }}>
-            An integrated M.Sc. Software Systems student at Kongu Engineering College who fell for the <em>backend</em> —
-            the transactions, the invariants, the clean service boundaries nobody notices until they break. Strongest
-            in Java &amp; Spring Boot, and always ready to learn <em>anything</em> a problem or team requires.
-          </p>
-        </Fade>
-        <div className="nums">
-          {[
-            ['9.5', '/10', 'CGPA, 2023 – 2028'],
-            ['1', 'st', 'Smart India Hackathon internal 2026'],
-            ['98', '%', 'Class XII, CJM HSS Erode'],
-          ].map(([v, s, d], i) => (
-            <Fade key={d} delay={0.1 + i * 0.1}>
-              <div className="v">
-                {v}
-                <sup>{s}</sup>
-              </div>
-              <div className="d">{d}</div>
+export const Filter: React.FC = () => {
+  const [certOpen, setCertOpen] = useState(false);
+  const [copiedId, setCopiedId] = useState(false);
+  const activeCert = PROFILE.certifications[0];
+
+  useEffect(() => {
+    if (!certOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCertOpen(false);
+    };
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [certOpen]);
+
+  const copyId = async (id: string) => {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopiedId(true);
+      window.setTimeout(() => setCopiedId(false), 1800);
+    } catch {
+      setCopiedId(false);
+    }
+  };
+
+  return (
+    <section className="layer pad" id="filter">
+      <LayerHead num="L01" name="SecurityFilterChain" ann="JwtAuthenticationFilter.doFilter()" />
+      <div className="auth-grid">
+        <div>
+          <Split className="h2" text="First, *who* / is she?" />
+          <Fade delay={0.2}>
+            <p className="bio" style={{ marginTop: 40 }}>
+              An integrated M.Sc. Software Systems student at Kongu Engineering College who fell for the <em>backend</em> —
+              the transactions, the invariants, the clean service boundaries nobody notices until they break. Strongest
+              in Java &amp; Spring Boot, and always ready to learn <em>anything</em> a problem or team requires.
+            </p>
+          </Fade>
+          <div className="nums">
+            {[
+              ['9.5', '/10', 'CGPA, 2023 – 2028'],
+              ['1', 'st', 'Smart India Hackathon internal 2026'],
+              ['98', '%', 'Class XII, CJM HSS Erode'],
+            ].map(([v, s, d], i) => (
+              <Fade key={d} delay={0.1 + i * 0.1}>
+                <div className="v">
+                  {v}
+                  <sup>{s}</sup>
+                </div>
+                <div className="d">{d}</div>
+              </Fade>
+            ))}
+          </div>
+          {PROFILE.certifications.map((c) => (
+            <Fade key={c.id} delay={0.2}>
+              <button
+                type="button"
+                className="cert-row cert-btn"
+                onClick={() => setCertOpen(true)}
+                aria-label="Inspect Oracle Certified Foundations Associate certificate full size"
+              >
+                <img src={cert} alt={`${c.title} certificate`} loading="lazy" />
+                <div>
+                  <h4>Oracle Certified Foundations Associate, Java</h4>
+                  <p>
+                    {c.issuer}
+                    <br />
+                    {c.date} · ID {c.credentialId}
+                  </p>
+                  <span className="cert-cta">Inspect certificate ↗</span>
+                </div>
+              </button>
             </Fade>
           ))}
         </div>
-        {PROFILE.certifications.map((c) => (
-          <Fade key={c.id} delay={0.2}>
-            <div className="cert-row">
-              <img src={cert} alt={`${c.title} certificate`} loading="lazy" />
-              <div>
-                <h4>Oracle Certified Foundations Associate, Java</h4>
-                <p>
-                  {c.issuer}
-                  <br />
-                  {c.date} · ID {c.credentialId}
-                </p>
-              </div>
-            </div>
-          </Fade>
-        ))}
+        <Jwt />
       </div>
-      <Jwt />
-    </div>
-  </section>
-);
+
+      <AnimatePresence>
+        {certOpen && activeCert && (
+          <motion.div
+            className="modal-bg"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setCertOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Oracle Java Certificate preview"
+          >
+            <motion.div
+              className="cert-modal"
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.28, ease: EASE }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="api-hd">
+                <div className="api-title">
+                  <span className="pulse" />
+                  <span>{activeCert.title} — {activeCert.subtitle}</span>
+                </div>
+                <button className="api-close" onClick={() => setCertOpen(false)} aria-label="Close certificate preview">
+                  ESC ✕
+                </button>
+              </div>
+              <div className="cert-modal-body">
+                <img src={cert} alt={`${activeCert.title} certificate`} />
+                <div className="cert-modal-foot">
+                  <span>
+                    Issued {activeCert.date} · ID: <b>{activeCert.credentialId}</b>
+                  </span>
+                  <button type="button" className="retry" style={{ marginTop: 0 }} onClick={() => copyId(activeCert.credentialId)}>
+                    {copiedId ? '✓ ID copied' : 'Copy credential ID'}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};

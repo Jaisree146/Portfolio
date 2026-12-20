@@ -22,6 +22,9 @@ const Title: React.FC<{ t: string }> = ({ t }) => {
 
 const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolean; toggle: () => void; i: number }> = ({ r, p, open, toggle, i }) => {
   const label = (id: string) => p.architecture.nodes.find((n) => n.id === id)?.label ?? id;
+  const hasDemo = Boolean(p.links.demo && !p.links.demoIsPlaceholder);
+  const isCompleted = p.status?.toLowerCase().includes('completed');
+
   return (
     <motion.div
       className={`route ${open ? 'open' : ''}`}
@@ -34,6 +37,11 @@ const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolea
         <span className="sweep" />
         <span className="map">
           @GetMapping(<b>"{r.path}"</b>)
+          <span className="badge-row">
+            {isCompleted && <span className="r-badge done">COMPLETED</span>}
+            {hasDemo && <span className="r-badge demo">▶ DEMO</span>}
+            {!hasDemo && !isCompleted && <span className="r-badge wip">BUILDING</span>}
+          </span>
         </span>
         <span>
           <Title t={r.title} />
@@ -77,7 +85,7 @@ const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolea
                         className="flowline"
                         initial={{ opacity: 0, x: -12 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.2 + k * 0.08 }}
+                        transition={{ delay: 0.16 + k * 0.06 }}
                       >
                         <div className="ends">
                           <span>{label(f.from)}</span>
@@ -103,11 +111,21 @@ const Route: React.FC<{ r: (typeof ROUTES)[number]; p: ProjectItem; open: boolea
                     <span key={t}>{t.replace(/\s+/g, '')}</span>
                   ))}
                 </div>
-                {p.links.demo && !p.links.demoIsPlaceholder && (
-                  <a className="pill-link" href={p.links.demo} target="_blank" rel="noreferrer">
-                    ▶ {p.links.demoLabel ?? 'Watch demo'}
+                <div className="action-row">
+                  {hasDemo && (
+                    <a className="pill-link" href={p.links.demo} target="_blank" rel="noreferrer">
+                      ▶ {p.links.demoLabel ?? 'Watch demo'}
+                    </a>
+                  )}
+                  {p.id === 'movie-booking-system' && (
+                    <a className="pill-link ghost" href="#transaction">
+                      ⚡ Try locking simulator ↓
+                    </a>
+                  )}
+                  <a className="pill-link ghost" href={p.links.github} target="_blank" rel="noreferrer">
+                    GitHub ↗
                   </a>
-                )}
+                </div>
               </div>
               <span className="spacer" />
             </div>
