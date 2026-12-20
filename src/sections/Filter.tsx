@@ -12,6 +12,7 @@ const payload = {
   edu: 'M.Sc. Software Systems · KEC',
   cgpa: 9.5,
   open_to: 'SDE / Backend internships',
+  adaptability: 'Ready to learn anything on requirement',
   exp: 'never',
 };
 const b64 = (o: object) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -111,7 +112,8 @@ export const Filter: React.FC = () => (
         <Fade delay={0.2}>
           <p className="bio" style={{ marginTop: 40 }}>
             An integrated M.Sc. Software Systems student at Kongu Engineering College who fell for the <em>backend</em> —
-            the transactions, the invariants, the clean service boundaries nobody notices until they break.
+            the transactions, the invariants, the clean service boundaries nobody notices until they break. Strongest
+            in Java &amp; Spring Boot, and always ready to learn <em>anything</em> a problem or team requires.
           </p>
         </Fade>
         <div className="nums">

@@ -4,10 +4,10 @@ import { LayerHead, Split, Fade, EASE } from '../components/motion';
 import { PROJECTS, type ProjectItem } from '../data/projects';
 
 const ROUTES: Array<{ id: string; path: string; title: string }> = [
-  { id: 'movie-booking-system', path: '/movie-booking', title: 'Movie *Booking*' },
-  { id: 'careerforge', path: '/careerforge', title: 'Career*Forge*' },
   { id: 'civicpulse', path: '/civicpulse', title: 'Civic*Pulse*' },
+  { id: 'careerforge', path: '/careerforge', title: 'Career*Forge*' },
   { id: 'hiremind', path: '/hiremind', title: 'Hire*Mind*' },
+  { id: 'movie-booking-system', path: '/movie-booking', title: 'Movie *Booking*' },
   { id: 'wiperecov', path: '/wiperecov', title: 'Wipe*Recov*' },
 ];
 

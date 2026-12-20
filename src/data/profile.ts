@@ -153,6 +153,6 @@ export const PROFILE: ProfileData = {
       isPlaceholder: true,
     },
     availabilityNote:
-      'Open to software engineering internships, backend/AI collaborations, and building scalable, reliable software solutions.',
+      'Open to software engineering internships and backend/AI collaborations — comfortable ramping up quickly and ready to learn anything based on the requirement.',
   },
 };

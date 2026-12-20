@@ -116,8 +116,9 @@ export const Hero: React.FC<{ ready: boolean }> = ({ ready }) => {
           transition={{ delay: 1.1, duration: 1, ease: EASE }}
         >
           <p>
-            Java &amp; <b>Spring Boot</b> engineer who designs <b>microservices</b> that stay correct under load. You are now
-            an HTTP request — <b>scroll</b> to travel through my backend, layer by layer.
+            Java &amp; <b>Spring Boot</b> engineer who designs <b>microservices</b> that stay correct under load — and
+            I&apos;m always <b>ready to learn anything</b> based on the requirement. You are now an HTTP request —{' '}
+            <b>scroll</b> to travel through my backend, layer by layer.
           </p>
           <div className="stack-line">
             Java 21 · Spring Boot · Spring Security

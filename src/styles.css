@@ -110,7 +110,7 @@ img { display: block; max-width: 100%; }
 .lead { font-size: clamp(17px, 1.7vw, 22px); line-height: 1.55; color: var(--paper-2); max-width: 36ch; font-weight: 300; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(24px, 5vh, 56px); padding-top: clamp(82px, 11vh, 108px); padding-bottom: clamp(28px, 5vh, 56px); overflow: hidden; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 4.5vh, 44px); padding-top: clamp(88px, 12vh, 112px); padding-bottom: clamp(28px, 5vh, 52px); overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 50% 110%, rgba(255,91,46,0.18), transparent 70%), linear-gradient(to bottom, transparent 40%, var(--ink)); pointer-events: none; }
 .hero-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
@@ -118,7 +118,7 @@ img { display: block; max-width: 100%; }
 .req-line .verb { color: var(--ink); background: var(--hot); padding: 3px 8px; border-radius: 4px; font-weight: 500; }
 .caret { display: inline-block; width: 0.55em; height: 1.1em; background: var(--hot); vertical-align: -0.2em; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.h1 { font-weight: 400; font-size: clamp(48px, min(9.5vw, 14.5vh), 148px); line-height: 0.9; letter-spacing: -0.048em; }
+.h1 { font-weight: 400; font-size: clamp(46px, min(9vw, 14vh), 144px); line-height: 0.9; letter-spacing: -0.048em; }
 .h1 em { color: var(--hot); letter-spacing: -0.03em; padding-right: 0.06em; }
 .hero-foot { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: end; margin-top: clamp(22px, 4vh, 44px); padding-top: 20px; border-top: 1px solid var(--faint); }
 .hero-foot p { font-size: clamp(15px, 1.35vw, 18px); line-height: 1.55; color: var(--paper-2); max-width: 46ch; }
