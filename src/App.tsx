@@ -1,108 +1,75 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useScroll } from 'framer-motion';
-import { BootSequence } from './components/BootSequence';
-import { Hero } from './sections/Hero';
-import { Health } from './sections/Health';
-import { Services } from './sections/Services';
-import { RaceDemo } from './sections/RaceDemo';
-import { Dependencies } from './sections/Dependencies';
-import { EventLog } from './sections/EventLog';
-import { Hire } from './sections/Hire';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { Handshake } from './components/Handshake';
+import { DepthMeter } from './components/DepthMeter';
+import { Hero, Marquee } from './sections/Hero';
+import { Filter } from './sections/Filter';
+import { Controller } from './sections/Controller';
+import { Transaction } from './sections/Transaction';
+import { Stream } from './sections/Stream';
+import { Database } from './sections/Database';
+import { Response } from './sections/Response';
 
-const LINKS = [
-  { id: 'health', m: 'GET', label: '/health' },
-  { id: 'services', m: 'GET', label: '/services' },
-  { id: 'lock-demo', m: 'PUT', label: '/lock-demo' },
-  { id: 'deps', m: 'GET', label: '/deps' },
-  { id: 'events', m: 'SUB', label: '/events' },
-];
-
-const seenBoot = () => {
+const seen = () => {
   try {
-    return sessionStorage.getItem('booted') === '1';
+    return sessionStorage.getItem('handshake') === '1';
   } catch {
     return false;
   }
 };
 
-const useActive = (ids: string[]) => {
-  const [active, setActive] = useState('');
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, [ids]);
-  return active;
-};
-
-const ids = [...LINKS.map((l) => l.id), 'offers'];
-
 const App: React.FC = () => {
-  const [booting, setBooting] = useState(() => !seenBoot());
-  const active = useActive(ids);
-  const { scrollYProgress } = useScroll();
+  const [intro, setIntro] = useState(() => !seen());
 
-  const doneBoot = () => {
+  const finish = useCallback(() => {
     try {
-      sessionStorage.setItem('booted', '1');
+      sessionStorage.setItem('handshake', '1');
     } catch {
       /* storage unavailable */
     }
-    setBooting(false);
-  };
+    setIntro(false);
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = booting ? 'hidden' : '';
-  }, [booting]);
+    document.documentElement.style.overflow = intro ? 'hidden' : '';
+  }, [intro]);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="backdrop" />
-      <AnimatePresence>{booting && <BootSequence onDone={doneBoot} />}</AnimatePresence>
-      <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
+      <AnimatePresence>{intro && <Handshake onDone={finish} />}</AnimatePresence>
+      <div className="grain" aria-hidden />
 
-      <nav className="nav">
-        <div className="wrap nav-in">
-          <a href="#top" className="brand">
-            <span className="dot" />
-            <b>jaisree-service</b>
-            <span style={{ color: 'var(--dim)' }}>:8080</span>
-          </a>
-          <div className="nav-links">
-            {LINKS.map((l) => (
-              <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'on' : ''}>
-                <span className="m">{l.m}</span>
-                {l.label}
-              </a>
-            ))}
-          </div>
-          <a href="#offers" className="btn btn-primary btn-sm">
-            POST /offers
+      <header className="nav">
+        <a href="#client" className="logo">
+          jaisree.
+        </a>
+        <div className="nav-r">
+          <span className="status">
+            <span className="pulse" /> all services operational
+          </span>
+          <a href="#response" className="nav-cta">
+            Hire me
           </a>
         </div>
-      </nav>
+      </header>
+
+      <DepthMeter />
 
       <main>
-        <Hero ready={!booting} />
-        <Health />
-        <Services />
-        <RaceDemo />
-        <Dependencies />
-        <EventLog />
-        <Hire />
+        <Hero ready={!intro} />
+        <Marquee />
+        <Filter />
+        <Controller />
+        <Transaction />
+        <Stream />
+        <Database />
+        <Response />
       </main>
 
-      <footer>
-        <div className="wrap">
-          <span>© {new Date().getFullYear()} Jaisree B G · Erode, India</span>
-          <span>built like her services: stateless, observable, idempotent.</span>
-        </div>
+      <footer className="foot">
+        <span>© {new Date().getFullYear()} Jaisree B G</span>
+        <span>Connection: keep-alive</span>
+        <span>Built with React · served like a Spring Boot app</span>
       </footer>
     </MotionConfig>
   );
